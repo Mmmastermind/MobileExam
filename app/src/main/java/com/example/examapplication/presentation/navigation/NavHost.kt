@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.examapplication.presentation.screens.AddScreen
 import com.example.examapplication.presentation.screens.LoginScreen
 import com.example.examapplication.presentation.screens.MainScreen
 
@@ -27,6 +28,10 @@ fun NavHost(){
                 }
                 composable(NavigationRoot.MAIN){
                     MainScreen(navController)
+                }
+
+                composable(NavigationRoot.ADD){
+                    AddScreen(navController)
                 }
             }
         }

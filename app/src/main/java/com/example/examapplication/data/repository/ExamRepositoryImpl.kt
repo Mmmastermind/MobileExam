@@ -19,4 +19,10 @@ class ExamRepositoryImpl(private  val api: ExamApi): ExamRepository {
         val PlantList = PlantsMapper.toDomainList(y)
         return PlantList
     }
+
+    override suspend fun addPlant(plants: Plants): Boolean {
+        val NewPlant = PlantsMapper.toData(plants)
+        val res = api.addPlant(NewPlant)
+        return res.id!=null
+    }
 }

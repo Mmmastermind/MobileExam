@@ -16,4 +16,7 @@ interface ExamApi {
 
     @GET("api/collections/plants/records")
     suspend fun getListPlants(): PlantsResponse
+
+    @POST("api/collections/plants/records")
+    suspend fun addPlant(@Body plant: PlantsDto): PlantsDto
 }

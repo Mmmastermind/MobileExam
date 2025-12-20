@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,7 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.example.examapplication.presentation.PlantCard
+import com.example.examapplication.presentation.components.PlantCard
+import com.example.examapplication.presentation.navigation.NavigationRoot
 import com.example.examapplication.presentation.viewmodel.MainViewModel
 
 @Composable
@@ -51,6 +53,10 @@ fun MainScreen(navController: NavController, viewModel: MainViewModel = hiltView
 viewModel.Filter(Search)
             }
         )
+        Spacer(modifier = Modifier.height(10.dp))
+        Button(onClick = {navController.navigate(NavigationRoot.ADD)}) {
+            Text("Добавить")
+        }
         Spacer(modifier = Modifier.height(10.dp))
         if(isLoad.value) CircularProgressIndicator()
         LazyColumn {

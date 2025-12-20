@@ -18,4 +18,13 @@ object PlantsMapper {
         return dto.map { toDomain(it) }
     }
 
+    fun toData(plants: Plants): PlantsDto{
+        val new = PlantsDto(
+            plants.id,
+            plants.name,
+            plants.description,
+            plants.image
+        )
+        return new
+    }
 }
